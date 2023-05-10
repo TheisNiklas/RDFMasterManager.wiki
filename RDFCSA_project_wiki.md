@@ -1,5 +1,5 @@
 ### Code Conventions
-Variablen Namen in Englisch mit snake_case. Kommentierung ebenfalls in Englisch.
+Variablen Namen in Englisch mit camelCase. Kommentierung ebenfalls in Englisch.
 
 ### Software Architektur Funktionen
 
