@@ -1,6 +1,6 @@
 Query returns an array of the found triples.
 
-Current options are:
+<!--Current options are:
 Array with objects
 ``` json
 [
@@ -11,7 +11,7 @@ Array with objects
   },
   ...
 ]
-```
+```-->
 Array with arrays
 ``` json
 [
