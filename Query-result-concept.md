@@ -1,6 +1,6 @@
 Query returns an array of the found triples.
 
-<!--Current options are:
+Current options are:
 Array with objects
 ``` json
 [
@@ -11,8 +11,8 @@ Array with objects
   },
   ...
 ]
-```-->
-Array with arrays
+```
+<!--Array with arrays
 ``` json
 [
   [
@@ -22,7 +22,7 @@ Array with arrays
   ],
   ...
 ]
-```
+```-->
 
 Options for translating the ids to strings are:
 - Using the methods supplied by the `Dictionary` class (`getSubjectById`, `getPredicateById` and `getOnjectById`).
