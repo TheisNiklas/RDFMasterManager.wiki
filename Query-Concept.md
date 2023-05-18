@@ -42,6 +42,6 @@ If a field is `null` it means that field is unbound.
 
 If the field `isVar` is `false` in `id` is the id of a rdf element.
 
-if the files `isVar` is `true` in `id` is the id of a variable.
+If the field `isVar` is `true` in `id` is the id of a variable.
 
 All variables are numbered consecutively starting with 0.
