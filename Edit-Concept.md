@@ -12,14 +12,14 @@
 1. Find the positions $(s,p,o)$ of the triple elements in $D$ and $\psi$
 2. Delete those positions from $D$
 3. For all subjects in $\psi$ (as $elem$):
-  * If $\psi[s]$ > $elem$: decrement by 1
-  * If $\psi[s]$ < $elem$: decrement by 2
+  * If $elem$ < $\psi[s]$ : decrement by 1
+  * If $elem$ > $\psi[s]$: decrement by 2
 4. For all predicates in psi (as $elem$):
-  * If $\psi[p]$ > $elem$: decrement by 2
-  * If $\psi[p]$ < $elem$: decrement by 3
+  * If $elem$ < $\psi[p]$: decrement by 2
+  * If $elem$ > $\psi[p]$: decrement by 3
 5. For all objects in $\psi$ (as $elem$):
-  * If $\psi[o]$ > $elem$: do nothing
-  * If $\psi[o]$ < $elem$: decrement by 1
+  * If $elem$ < $\psi[o]$: do nothing
+  * If $elem$ > $\psi[o]$: decrement by 1
 
 #### Special case
 $s$ == 0 and the subject is completely deleted
