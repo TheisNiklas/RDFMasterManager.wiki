@@ -5,8 +5,8 @@
 ### Cases
 1. Delete a triple where every element exists multiple times
 2. Delete a triple where one or more elements get completely deleted
-3. Delete a triple where one element is a SO before and changes to on an object after delete
-4. Delete a triple where one element is a SO before and changes to on an subject after delete
+3. Delete a triple where one element is a SO before and changes to an object after delete
+4. Delete a triple where one element is a SO before and changes to an subject after delete
 
 ### Initial concept for cases 1. and 2.
 1. Find the positions $(s,p,o)$ of the triple elements in $D$ and $\psi$
