@@ -24,3 +24,7 @@
 #### Special case
 $s$ == 0 and the subject is completely deleted
 => set $D[0]$ = 0
+
+### Notes for cases 3. and 4.
+* Move new S or O inside the array to its new position
+* Adjust the references on $\psi$ behind removed values
