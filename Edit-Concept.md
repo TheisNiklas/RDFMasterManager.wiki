@@ -28,3 +28,10 @@ $s$ == 0 and the subject is completely deleted
 ### Notes for cases 3. and 4.
 * Move new S or O inside the array to its new position
 * Adjust the references on $\psi$ behind removed values
+
+
+## Add Triple
+
+### Cases
+1. Add a triple where every element is new (and no change in SO triple dictionary)
+
