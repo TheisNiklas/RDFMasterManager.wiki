@@ -33,5 +33,24 @@ $s$ == 0 and the subject is completely deleted
 ## Add Triple
 
 ### Cases
-1. Add a triple where every element is new (and no change in SO triple dictionary)
+1. Add a triple where every element is new
+2. Add a triple where any amount of elements already exists, without changing an S or O to an SO
+3. Add a triple where an existing element cahnges from an S or O to and SO
 
+### Initial Concept for 1.
+1. Add elements to dictionary
+2. Get the ids of the new elements in the dictionary (as $s_{id},p_{id},o_{id}$)
+3. Get the index of the positions to insert the elements
+  * $s$ = select($s_{id}$)
+  * $p$ = select($p_{id}-1$)
+  * $o$ = select($o_{id}-2$)
+4. Insert a 1 before $s$ , $p + 1$ and $o + 2$ into $D$ 20
+5. For all subjects in $\psi$ (as $elem$):
+  * If $elem$ <  $p$ : increment by 1
+  * If $elem$ >= $p$ : increment by 2
+6. For all predicates in psi (as $elem$):
+  * If $elem$ <  $o$ : increment by 2
+  * If $elem$ >= $o$ : increment by 3
+7. For all objects in $\psi$ (as $elem$):
+  * If $elem$ <  $s$ : do nothing
+  * If $elem$ >= $s$ : increment by 1
