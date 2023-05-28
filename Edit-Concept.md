@@ -37,7 +37,7 @@ $s$ == 0 and the subject is completely deleted
 2. Add a triple where any amount of elements already exists, without changing an S or O to an SO
 3. Add a triple where an existing element changes from an S or O to and SO
 
-### Initial Concept for 1.
+### Initial concept for 1.
 1. Add elements to dictionary
 2. Get the ids of the new elements in the dictionary (as $s_{id},p_{id},o_{id}$)
 3. Get the index of the positions to insert the elements
@@ -54,3 +54,7 @@ $s$ == 0 and the subject is completely deleted
 7. For all objects in $\psi$ (as $elem$):
   * If $elem$ <  $s$ : do nothing
   * If $elem$ >= $s$ : increment by 1
+
+### Initial concept for 2.
+1. Add elements to dictionary
+2. TODO continue
