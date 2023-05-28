@@ -35,7 +35,7 @@ $s$ == 0 and the subject is completely deleted
 ### Cases
 1. Add a triple where every element is new
 2. Add a triple where any amount of elements already exists, without changing an S or O to an SO
-3. Add a triple where an existing element cahnges from an S or O to and SO
+3. Add a triple where an existing element changes from an S or O to and SO
 
 ### Initial Concept for 1.
 1. Add elements to dictionary
