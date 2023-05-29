@@ -71,23 +71,34 @@ $s$ == 0 and the subject is completely deleted
    * $s$ = $R_p[1]+1$
    * $p$ = $R_o[1]+1$
    * $o$ = $R_s[1]+1$
-4. For all subjects in range($R_s[0]$, $R_s[1]$) (as $elem$):
+5. For all subjects in range($R_s[0]$, $R_s[1]$) (as $elem$):
    * If $\psi[elem]$ < $R_p[0]$ : continue
    * If $\psi[elem]$ > $R_p[1]$ : $s$ = $elem$ and break
    * If $\psi[elem]$ > $R_p[0]$ & $\psi[elem]$ < $R_p[1]$ :
       * If $\psi[\psi[elem]]$ < $R_o[0]$: continue
       * If $\psi[\psi[elem]]$ > $R_o[1]$: $s$ = $elem$ and break
-5. For all predicates in range($R_p[0]$, $R_p[1]$) (as $elem$):
+6. For all predicates in range($R_p[0]$, $R_p[1]$) (as $elem$):
    * If $\psi[elem]$ < $R_o[0]$ : continue
    * If $\psi[elem]$ > $R_o[1]$ : $p$ = $elem$ and break
    * If $\psi[elem]$ > $R_o[0]$ & $\psi[elem]$ < $R_o[1]$ :
       * If $\psi[\psi[elem]]$ < $R_s[0]$: continue
       * If $\psi[\psi[elem]]$ > $R_s[1]$: $p$ = $elem$ and break
-5. For all objects in range($R_p[0]$, $R_p[1]$) (as $elem$):
+7. For all objects in range($R_p[0]$, $R_p[1]$) (as $elem$):
    * If $\psi[elem]$ < $R_s[0]$ : continue
    * If $\psi[elem]$ > $R_s[1]$ : $o$ = $elem$ and break
    * If $\psi[elem]$ > $R_s[0]$ & $\psi[elem]$ < $R_s[1]$ : 
       * If $\psi[\psi[elem]]$ < $R_p[0]$: continue
       * If $\psi[\psi[elem]]$ > $R_p[1]$: $o$ = $elem$ and break
-6. Insert a 0 before $s + 1$ , $p + 2$ and $o + 3$ into $D$
-7. Continue with 5.-8. from [Initial concept for 1.](https://github.com/TheisNiklas/RDFMasterManager/wiki/Edit-Concept/_edit#initial-concept-for-2)
+8. Insert a 0 before $R_s[0] + 1$ , $R_p[0] + 2$ and $R_o[0] + 3$ into $D$
+9. Continue with 5.-8. from [Initial concept for 1.](https://github.com/TheisNiklas/RDFMasterManager/wiki/Edit-Concept/_edit#initial-concept-for-1)
+
+### Initial concept for case 3.
+1. Start with steps 1.-7. from [Initial concept for 2.](https://github.com/TheisNiklas/RDFMasterManager/wiki/Edit-Concept/_edit#initial-concept-for-2)
+2. If subject is new: Insert 1 before $s$ in $D$ \
+   Else insert 0 before $R_s[0] + 1$ in $D$
+3. If predicate is new: Insert 1 before $p$ in $D$ \
+   Else insert 0 before $R_p[0] + 1$ in $D$
+4. If object is new: Insert 1 before $0$ in $D$ \
+   Else insert 0 before $R_0[0] + 1$ in $D$
+5. Continue with 5.-8. from [Initial concept for 1.](https://github.com/TheisNiklas/RDFMasterManager/wiki/Edit-Concept/_edit#initial-concept-for-1)
+
