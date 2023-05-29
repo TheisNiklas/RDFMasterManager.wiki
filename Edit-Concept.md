@@ -77,13 +77,13 @@ $s$ == 0 and the subject is completely deleted
 5. For all predicates in range($R_p[0]$, $R_p[1]$) (as $elem$):
    * If $\psi[elem]$ < $R_o[0]$ : continue
    * If $\psi[elem]$ > $R_o[1]$ : $p$ = $elem$ and break
-   * If $\psi[elem]$ > $R_o[0]$ & $\psi[elem]$ < $r_o[1]$ :
+   * If $\psi[elem]$ > $R_o[0]$ & $\psi[elem]$ < $R_o[1]$ :
       * If $\psi[\psi[elem]]$ < $R_s[0]$: continue
       * If $\psi[\psi[elem]]$ > $R_s[1]$: $p$ = $elem$ and break
 5. For all objects in range($R_p[0]$, $R_p[1]$) (as $elem$):
    * If $\psi[elem]$ < $R_s[0]$ : continue
    * If $\psi[elem]$ > $R_s[1]$ : $o$ = $elem$ and break
-   * If $\psi[elem]$ > $R_s[0]$ & $\psi[elem]$ < $r_o[1]$ : 
+   * If $\psi[elem]$ > $R_s[0]$ & $\psi[elem]$ < $R_o[1]$ : 
       * If $\psi[\psi[elem]]$ < $R_p[0]$: continue
       * If $\psi[\psi[elem]]$ > $R_p[1]$: $o$ = $elem$ and break
 
