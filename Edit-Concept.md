@@ -44,7 +44,7 @@ $s$ == 0 and the subject is completely deleted
    * $s$ = select($s_{id}$)
    * $p$ = select($p_{id}-1$)
    * $o$ = select($o_{id}-2$)
-4. Insert a 1 before $s$ , $p + 1$ and $o + 2$ into $D$ 20
+4. Insert a 1 before $s$ , $p + 1$ and $o + 2$ into $D$
 5. For all subjects in $\psi$ (as $elem$):
    * If $elem$ <  $p$ : increment by 1
    * If $elem$ >= $p$ : increment by 2
@@ -71,7 +71,7 @@ $s$ == 0 and the subject is completely deleted
 4. For all subjects in range($R_s[0]$, $R_s[1]$) (as $elem$):
    * If $\psi[elem]$ < $R_p[0]$ : continue
    * If $\psi[elem]$ > $R_p[1]$ : $s$ = $elem$ and break
-   * If $\psi[elem]$ > $R_p[0]$ & $\psi[elem]$ < $r_p[1]$ :
+   * If $\psi[elem]$ > $R_p[0]$ & $\psi[elem]$ < $R_p[1]$ :
       * If $\psi[\psi[elem]]$ < $R_o[0]$: continue
       * If $\psi[\psi[elem]]$ > $R_o[1]$: $s$ = $elem$ and break
 5. For all predicates in range($R_p[0]$, $R_p[1]$) (as $elem$):
@@ -83,7 +83,7 @@ $s$ == 0 and the subject is completely deleted
 5. For all objects in range($R_p[0]$, $R_p[1]$) (as $elem$):
    * If $\psi[elem]$ < $R_s[0]$ : continue
    * If $\psi[elem]$ > $R_s[1]$ : $o$ = $elem$ and break
-   * If $\psi[elem]$ > $R_s[0]$ & $\psi[elem]$ < $R_o[1]$ : 
+   * If $\psi[elem]$ > $R_s[0]$ & $\psi[elem]$ < $R_s[1]$ : 
       * If $\psi[\psi[elem]]$ < $R_p[0]$: continue
       * If $\psi[\psi[elem]]$ > $R_p[1]$: $o$ = $elem$ and break
 
