@@ -98,7 +98,7 @@ $s$ == 0 and the subject is completely deleted
    Else insert 0 before $R_s[0] + 1$ in $D$
 3. If predicate is new: Insert 1 before $p$ in $D$ \
    Else insert 0 before $R_p[0] + 1$ in $D$
-4. If object is new: Insert 1 before $0$ in $D$ \
+4. If object is new: Insert 1 before $o$ in $D$ \
    Else insert 0 before $R_0[0] + 1$ in $D$
 5. Continue with 5.-8. from [Initial concept for 1.](https://github.com/TheisNiklas/RDFMasterManager/wiki/Edit-Concept/_edit#initial-concept-for-1)
 
