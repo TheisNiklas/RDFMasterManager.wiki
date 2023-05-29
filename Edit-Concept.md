@@ -12,14 +12,14 @@
 1. Find the positions $(s,p,o)$ of the triple elements in $D$ and $\psi$
 2. Delete those positions from $D$
 3. For all subjects in $\psi$ (as $elem$):
-  * If $elem$ < $\psi[s]$ : decrement by 1
-  * If $elem$ > $\psi[s]$: decrement by 2
+   * If $elem$ < $\psi[s]$ : decrement by 1
+   * If $elem$ > $\psi[s]$ : decrement by 2
 4. For all predicates in psi (as $elem$):
-  * If $elem$ < $\psi[p]$: decrement by 2
-  * If $elem$ > $\psi[p]$: decrement by 3
+   * If $elem$ < $\psi[p]$ : decrement by 2
+   * If $elem$ > $\psi[p]$ : decrement by 3
 5. For all objects in $\psi$ (as $elem$):
-  * If $elem$ < $\psi[o]$: do nothing
-  * If $elem$ > $\psi[o]$: decrement by 1
+   * If $elem$ < $\psi[o]$ : do nothing
+   * If $elem$ > $\psi[o]$ : decrement by 1
 
 #### Special case
 $s$ == 0 and the subject is completely deleted
@@ -41,20 +41,45 @@ $s$ == 0 and the subject is completely deleted
 1. Add elements to dictionary
 2. Get the ids of the new elements in the dictionary (as $s_{id},p_{id},o_{id}$)
 3. Get the index of the positions to insert the elements
-  * $s$ = select($s_{id}$)
-  * $p$ = select($p_{id}-1$)
-  * $o$ = select($o_{id}-2$)
+   * $s$ = select($s_{id}$)
+   * $p$ = select($p_{id}-1$)
+   * $o$ = select($o_{id}-2$)
 4. Insert a 1 before $s$ , $p + 1$ and $o + 2$ into $D$ 20
 5. For all subjects in $\psi$ (as $elem$):
-  * If $elem$ <  $p$ : increment by 1
-  * If $elem$ >= $p$ : increment by 2
+   * If $elem$ <  $p$ : increment by 1
+   * If $elem$ >= $p$ : increment by 2
 6. For all predicates in psi (as $elem$):
-  * If $elem$ <  $o$ : increment by 2
-  * If $elem$ >= $o$ : increment by 3
+   * If $elem$ <  $o$ : increment by 2
+   * If $elem$ >= $o$ : increment by 3
 7. For all objects in $\psi$ (as $elem$):
-  * If $elem$ <  $s$ : do nothing
-  * If $elem$ >= $s$ : increment by 1
+   * If $elem$ <  $s$ : do nothing
+   * If $elem$ >= $s$ : increment by 1
+8. Insert the new elements
+    * 
 
 ### Initial concept for 2.
 1. Add elements to dictionary
-2. TODO continue
+2. Get the ids of the new elements in the dictionary (as $s_{id},p_{id},o_{id}$)
+3. For all elements that already existed get the ranges in $D$ and $\psi$
+   * $R_s$ = [select($s_{id}$), select($s_{id} + 1$) - 1]
+   * $R_p$ = [select($p_{id}$), select($p_{id} + 1$) - 1]
+   * $R_o$ = [select($o_{id}$), select($o_{id} + 1$) - 1]
+4. Init target indizes
+   * $s$ = $R_p[1]+1$
+   * $p$ = $R_o[1]+1$
+   * $o$ = $R_s[1]+1$
+4. For all subjects in range($R_s[0]$, $R_s[1]$) (as $elem$):
+   * If $\psi[elem]$ < $R_p[0]$ : continue
+   * If $\psi[elem]$ > $R_p[1]$ : $s$ = $elem$ and break
+   * If $\psi[elem]$ > $R_p[0]$ & $\psi[elem]$ < $r_p[1]$ : $s$ = -1
+5. For all predicates in range($R_p[0]$, $R_p[1]$) (as $elem$):
+   * If $\psi[elem]$ < $R_o[0]$ : continue
+   * If $\psi[elem]$ > $R_o[1]$ : $p$ = $elem$ and break
+   * If $\psi[elem]$ > $R_o[0]$ & $\psi[elem]$ < $r_o[1]$ : $p$ = -1
+5. For all objects in range($R_p[0]$, $R_p[1]$) (as $elem$):
+   * If $\psi[elem]$ < $R_s[0]$ : continue
+   * If $\psi[elem]$ > $R_s[1]$ : $o$ = $elem$ and break
+   * If $\psi[elem]$ > $R_s[0]$ & $\psi[elem]$ < $r_o[1]$ : First Check predicate range
+
+4. For all subjects in $\psi$ (as $elem$):
+   * 
