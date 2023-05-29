@@ -34,8 +34,9 @@ $s$ == 0 and the subject is completely deleted
 
 ### Cases
 1. Add a triple where every element is new
-2. Add a triple where any amount of elements already exists, without changing an S or O to an SO
-3. Add a triple where an existing element changes from an S or O to and SO
+2. Add a triple where all elements alerady exist in dictionary, without changing an S or O to an SO
+3. Add a triple where any amount of elements already exist in dictionary, without changing an S or O to an SO
+4. Add a triple where an existing element changes from an S or O to and SO
 
 ### Initial concept for 1.
 1. Add elements to dictionary
@@ -55,7 +56,9 @@ $s$ == 0 and the subject is completely deleted
    * If $elem$ <  $s$ : do nothing
    * If $elem$ >= $s$ : increment by 1
 8. Insert the new elements
-    * 
+   * Insert before $s$   : $p+1$
+   * Insert before $p+1$ : $o+2$
+   * Insert before $o+2$ : $s$
 
 ### Initial concept for 2.
 1. Add elements to dictionary
@@ -64,7 +67,7 @@ $s$ == 0 and the subject is completely deleted
    * $R_s$ = [select($s_{id}$), select($s_{id} + 1$) - 1]
    * $R_p$ = [select($p_{id}$), select($p_{id} + 1$) - 1]
    * $R_o$ = [select($o_{id}$), select($o_{id} + 1$) - 1]
-4. Init target indizes
+4. Init target indizes, before which elements will be inserted
    * $s$ = $R_p[1]+1$
    * $p$ = $R_o[1]+1$
    * $o$ = $R_s[1]+1$
@@ -86,6 +89,5 @@ $s$ == 0 and the subject is completely deleted
    * If $\psi[elem]$ > $R_s[0]$ & $\psi[elem]$ < $R_s[1]$ : 
       * If $\psi[\psi[elem]]$ < $R_p[0]$: continue
       * If $\psi[\psi[elem]]$ > $R_p[1]$: $o$ = $elem$ and break
-
-4. For all subjects in $\psi$ (as $elem$):
-   * 
+6. Insert a 0 before $s + 1$ , $p + 2$ and $o + 3$ into $D$
+7. Continue with 5.-8. from [Initial concept for 1.](https://github.com/TheisNiklas/RDFMasterManager/wiki/Edit-Concept/_edit#initial-concept-for-2)
