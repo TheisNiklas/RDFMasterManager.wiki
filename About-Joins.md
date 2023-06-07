@@ -16,6 +16,7 @@ SELECT * WHERE
  ?x somePredicate someObject .
 }
 ```
+=> results of the first query union results of the second query.
 
 ### About unbound and bound
 A query
