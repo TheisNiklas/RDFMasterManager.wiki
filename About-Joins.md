@@ -5,11 +5,17 @@ Joins will return triple, not just the possible results for the join-variable. T
 ## Shared across all queries
 If you have a shared variable x all entries should be returned where an x exists that fulfills all conditions and all of those entries should be returned that fulfill at least a single condition.
 
-## Shared across some queries and no other variable/unbound exists
-If you have a shared variable x all entries should be returned where an x exists that fulfills all conditions and all of those entries should be returned that fulfill at least a single condition. The rest are ignored.
-
 ## Shared across some queries and another variable/unbound exists
 For every shared variable x (or unbound in that case no conditions) all entries should be returned where an x exists that fulfills all conditions (needs to be phrased clearer) and **then** all of those entries should be returned that fulfill at least a single condition. The rest are ignored.
+
+If this results in two independent datasets those are joined. For example:
+```
+SELECT * WHERE 
+{ 
+ someSubject ?p ?y .
+ ?x somePredicate someObject .
+}
+```
 
 ### About unbound and bound
 A query
