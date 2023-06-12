@@ -91,15 +91,15 @@ $s$ == 0 and the subject is completely deleted
       * If $\psi[\psi[elem]]$ < $R_p[0]$: continue
       * If $\psi[\psi[elem]]$ > $R_p[1]$: $o$ = $elem$ and break
 8. Insert a 0 before $R_s[0] + 1$ , $R_p[0] + 2$ and $R_o[0] + 3$ into $D$
-9. Continue with 5.-8. from [Initial concept for 1.](https://github.com/TheisNiklas/RDFMasterManager/wiki/Edit-Concept/_edit#initial-concept-for-1)
+9. Continue with 5.-8. from [Initial concept for 1.](https://github.com/TheisNiklas/RDFMasterManager/wiki/Edit-Concept#initial-concept-for-1)
 
 ### Initial concept for case 3.
-1. Start with steps 1.-7. from [Initial concept for 2.](https://github.com/TheisNiklas/RDFMasterManager/wiki/Edit-Concept/_edit#initial-concept-for-2)
+1. Start with steps 1.-7. from [Initial concept for 2.](https://github.com/TheisNiklas/RDFMasterManager/wiki/Edit-Concept#initial-concept-for-2)
 2. If subject is new: Insert 1 before $s$ in $D$ \
    Else insert 0 before $R_s[0] + 1$ in $D$
 3. If predicate is new: Insert 1 before $p$ in $D$ \
    Else insert 0 before $R_p[0] + 1$ in $D$
 4. If object is new: Insert 1 before $o$ in $D$ \
    Else insert 0 before $R_0[0] + 1$ in $D$
-5. Continue with 5.-8. from [Initial concept for 1.](https://github.com/TheisNiklas/RDFMasterManager/wiki/Edit-Concept/_edit#initial-concept-for-1)
+5. Continue with 5.-8. from [Initial concept for 1.](https://github.com/TheisNiklas/RDFMasterManager/wiki/Edit-Concept#initial-concept-for-1)
 
