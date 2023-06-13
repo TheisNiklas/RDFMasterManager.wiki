@@ -141,15 +141,15 @@ Add a triple where an existing element changes from an O to SO
     - $o_{soId}$ has to be incremented if new elements in dictionary were inserted before it
     - $R_{move}$ = [select($D$, $o_{soId}$), select(D, $o_{soId}$ + 1) -1]
 3. Get the target index $R_{move}$ should be moved to
-    - $target$ = select($D$, $s_id$ + $gaps[2]$);
+    - $target$ = select($D$, $s_{id}$ + $gaps[2]$);
 4. Get range to move over and length of move
     - $length_{move}$ = $R_{move}[0]$ - $target$
     - $R_{moveOver}$ = $[target, R_{move}[0] - 1]$
 5. Determine the changes that need to be made to $\Psi$ by filling the arrays $moves$ and $changes$
     - For all elements in $\Psi$ (as $elem$) at $index$ betweeen $R_{move}[0]$ and $R_{move}[1]$:
         - Add $(index, -length_{move})$ to $moves$
-        - Add $(elem, -length_{move})$ to $changes$
-    - For all elements in $\Psi$ (as $elem$) at $index$ betweeen $R_{moveOver}[0]$ and $R_{moveOver}[1]$:
+        - Add $(\Psi[elem], -length_{move})$ to $changes$
+    - For all elements in $\Psi$ (as $elemOver$) at $index$ betweeen $R_{moveOver}[0]$ and $R_{moveOver}[1]$:
         - Add $(\Psi[elem], R_{move}[1] - R_{move}[0] + 1)$ to $changes$
 6. For each $(index, change)$ in $changes$:
     - Set $\Psi[index] += change$
@@ -173,7 +173,7 @@ Add a triple where an existing element changes from an S to SO
     - $s_{soId}$ has to be incremented if new elements in dictionary were inserted before it
     - $R_{move}$ = [select($D$, $s_{soId}$), select(D, $s_{soId}$ + 1) -1]
 3. Get the target index $R_{move}$ should be moved to
-    - $target$ = select($D$, $o_id$ - $gaps[2]$);
+    - $target$ = select($D$, $o_{id}$ - $gaps[2]$);
 4. Get range to move over and length of move
     - $length_{move}$ = $R_{move}[0]$ - $target$
     - $R_{moveOver}$ = $[target, R_{move}[0] - 1]$
@@ -211,13 +211,29 @@ Add a triple where an existing element changes from an S to SO
 3. Delete a triple where one element is a SO before and changes to an object after delete
 4. Delete a triple where one element is a SO before and changes to a subject after delete
 
+### Delete elements from dictionary
+Deleting elements from the dictionary removes the referenced entries from the SO, S, P or O.
+Information whether an element is fully deleted gets supplied to the dictionary.
+If a subject-object is deleted as subject, it gets removed from SO and added to O.
+If a subject-object is deleted as object, it gets removed from SO and added to S.
+During the update of the dictionary following informations get collected and returned:
+``` ts
+{
+    subjectWasSO: boolean,  // true if subject was inserted in SO, false if in S
+    objectWasSO: boolean,   // true if object was inserted in SO, false if in O
+    newObjectId: number,    // ID auf the object in the dictionary after insertion into O
+    newSubjectId: number    // ID auf the subject in the dictionary after insertion into S
+}
+```
+
 ### Case 1
+Delete a triple where every element exists multiple times
 #### Problems
 - Finding the correct elements to delete from the $D$ and $Psi$
 
 ### Initial concept for cases 1. and 2.
-1. Find the positions $(s,p,o)$ of the triple elements in $D$ and $\psi$
-2. Delete those positions from $D$
+1. Get the ranges $R_s$, $R_p$ and $R_o$ corresponding to the given $s_{id}$, $p_{id}$ and $o_{id}$
+2. Find the positions $(s,p,o)$ of the triple elements in $D$ and $\psi$
 3. For all subjects in $\psi$ (as $elem$):
    * If $elem$ < $\psi[s]$ : decrement by 1
    * If $elem$ > $\psi[s]$ : decrement by 2
@@ -227,7 +243,34 @@ Add a triple where an existing element changes from an S to SO
 5. For all objects in $\psi$ (as $elem$):
    * If $elem$ < $\psi[o]$ : do nothing
    * If $elem$ > $\psi[o]$ : decrement by 1
+6. Delete the positions $R_s[1]$, $R_p[1]$ and $R_o[1]$ positions from $D$
+7. Delete the positions $s$, $p$ and $o$ positions from $\Psi$
 
+### Case 2
+Delete a triple where one or more elements get completely deleted
+#### Problems
+
+#### Concept
+1. Get the ranges $R_s$, $R_p$ and $R_o$ corresponding to the given $s_{id}$, $p_{id}$ and $o_{id}$
+2. If $R_s[0] - R_s[1] == 0$:
+    - $s_{deleted} = true$
+    - Remove $s_{id}$ from dictionary
+3. If $R_p[0] - R_p[1] == 0$:
+    - $p_{deleted} = true$
+    - Remove $p_{id}$ from dictionary
+4. If $R_o[0] - R_o[1] == 0$:
+    - $o_{deleted} = true$
+    - Remove $o_{id}$ from dictionary
+5. Delete elements from dictionary, supplied information: $s_{deleted}$
+6. If $s_{deleted} == true$
+7. Continue with 3.-7. from [Case 1: Concept](https://github.com/TheisNiklas/RDFMasterManager/wiki/Edit-Concept#concept-5)
+
+### Case 3
+Delete a triple where one element is a SO before and changes to an object after delete
+#### Problems
+- 
+
+#### Concept
 #### Special case
 $s$ == 0 and the subject is completely deleted
 => set $D[0]$ = 0
