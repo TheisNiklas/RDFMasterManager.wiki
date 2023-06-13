@@ -2,6 +2,7 @@
 
 ## General informations
 - All IDs always include gaps, so that all subjects < predicates < objects and within subjects and objects SO < S or O
+- The expression "get the range of..." results in an array consisting of the start and end index of a given ID in RDFCSA
 
 ## Add Triple
 
@@ -130,7 +131,7 @@ Add a triple where an existing element changes from an O to SO
 #### Problems
 - In the RDFCSA already exist object-entries for the added subject.
     - Due to the change of the object to an subject-object it is moved from the O- to the SO-area in the RDFCSA
-    - As a result a range of objects have to be moved to the left in RDFCSA and linked entries potentially also moved \
+    - As a result a range of objects have to be moved to the left in RDFCSA
     - The references to moved entries have to be updated
 
 #### Concept
@@ -159,17 +160,60 @@ Add a triple where an existing element changes from an O to SO
 ### Case 5
 Add a triple where an existing element changes from an S to SO
 
+#### Problems
+- In the RDFCSA already exist subject-entries for the added object.
+    - Due to the change of the subject to an subject-object it is moved from the S- to the SO-area in the RDFCSA
+    - As a result a range of subjects have to be moved to the left in RDFCSA and linked entries potentially also moved \
+    - The references to moved entries have to be updated
+
+#### Concept
+1. Start with steps 1. - 10. from [Case 3: Concept](https://github.com/TheisNiklas/RDFMasterManager/wiki/Edit-Concept#concept-2)
+2. Get the range that should be moved:
+    - $s_{soId}$ = `soChange.oldSubjectId` from [Add elements to dictionary](https://github.com/TheisNiklas/RDFMasterManager/wiki/Edit-Concept#add-elements-to-dictionary)
+    - $s_{soId}$ has to be incremented if new elements in dictionary were inserted before it
+    - $R_{move}$ = [select($D$, $s_{soId}$), select(D, $s_{soId}$ + 1) -1]
+3. Get the target index $R_{move}$ should be moved to
+    - $target$ = select($D$, $o_id$ - $gaps[2]$);
+4. Get range to move over and length of move
+    - $length_{move}$ = $R_{move}[0]$ - $target$
+    - $R_{moveOver}$ = $[target, R_{move}[0] - 1]$
+5. Initialise the arrays $moves$ and $changes$ for storing the changes that need to be made to $\Psi$ 
+6. For all elements in $\Psi$ (as $elem$) at $index$ betweeen $R_{move}[0]$ and $R_{move}[1]$:
+    - Get the range $R_mp$ where $elem$ points into
+    - Get the range $R_mo$ where $\Psi[elem]$ points into
+    - For all elements in $\Psi$ (as $elemOver$) at $indexOver$ betweeen $R_{moveOver}[0]$ and $R_{moveOver}[1]$:
+        - If $elemOver$ points into $R_mp$ and $elemOver$ < $elem$:
+            - Add $(elem, -1)$ to $moves$
+            - Add $(index, -1)$ to $changes$
+            - Add $(indexOver, +1)$ to $changes$
+        - If $\Psi[elemOver]$ points into $R_mo$ and $\Psi[elemOver]$ < $\Psi[elem]$:
+            - Add $(\Psi[elem], -1)$ to $moves$
+            - Add $(elem, -1)$ to $changes$
+            - Add $(elemOver, +1)$ to $changes$
+        - Add $(index, -length_{move})$ to $moves$
+        - Add $(\psi[elem], -length_{move})$ to $changes$
+7. For all elements in $\Psi$ (as $elem$) at $index$ betweeen $R_{moveOver}[0]$ and $R_{moveOver}[1]$:
+    - Add $(\Psi[elem], R_{move}[1] - R_{move}[0] + 1)$ to $changes$
+8. For each $(index, change)$ in $changes$:
+    - Set $\Psi[index] += change$
+9. If $R_{moveOver}[0] == 0$:
+    - Set $D[0] = 1$
+    - Set $D[R_{move}[0]]$ = 0$
+10. For each $(index, length)$ in $moves$:
+    - for $i$ between $index$ and $index + length$:
+        - exchange $\Psi[i-1]$ with $\Psi[i]$
+
 ## Delete Triple
 
 ### Cases
 1. Delete a triple where every element exists multiple times
 2. Delete a triple where one or more elements get completely deleted
 3. Delete a triple where one element is a SO before and changes to an object after delete
-4. Delete a triple where one element is a SO before and changes to an subject after delete
+4. Delete a triple where one element is a SO before and changes to a subject after delete
 
 ### Case 1
 #### Problems
-
+- Finding the correct elements to delete from the $D$ and $Psi$
 
 ### Initial concept for cases 1. and 2.
 1. Find the positions $(s,p,o)$ of the triple elements in $D$ and $\psi$
