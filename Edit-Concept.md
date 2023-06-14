@@ -65,7 +65,7 @@ Add a triple where every element is new
    * Insert before $o+2$ : $s$
 
 ### Case 2
-Add a triple where all elements already exist in the dictionary, without changing a S or O to a SO
+Add a triple where all elements already exist in the dictionary, without changing an S or an O to an SO
 #### Problems
 - Finding the correct index for inserting the elements into the corresponding ranges
 
@@ -109,8 +109,8 @@ Add a triple containing a mixture of new and existing elements, without changing
 
 #### Concept
 1. Start with steps 1. and 2. from [Add-Case 2: Concept](#concept-1)
-2. If subject is new: $p_{id} += 1 and o_{id} += 1 \
-   If predicate is new: o_{id} += 1
+2. If subject is new: $p_{id}$ += 1 and $o_{id}$ += 1 \
+   If predicate is new: $o_{id}$ += 1
 3. If subject is new: init $s$ as in 3. from [Add-Case 1: Concept](#concept) \
    Else: init and calculate $s$ as in 4. and 5. from [Add-Case 2: Concept](#concept-1)
 4. If predicate is new: init $p$ as in 3. from [Add-Case 1: Concept](#concept) \
