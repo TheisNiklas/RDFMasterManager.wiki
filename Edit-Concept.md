@@ -59,7 +59,7 @@ Add a triple where every element is new
    * If $elem$ <  $s$ : do nothing
    * If $elem$ >= $s$ : increment by 1
 7. Change D:
-   Insert a 1 before $s$ , $p + 1$ and $o + 2$ into $D$
+   - Insert a 1 before $s$ , $p + 1$ and $o + 2$ into $D$
 8. Insert the new elements
    * Insert before $s$   : $p+1$
    * Insert before $p+1$ : $o+2$
@@ -100,8 +100,8 @@ Add a triple where every element is new
       * If $\psi[\psi[elem]]$ < $R_p[0]$: continue
       * If $\psi[\psi[elem]]$ > $R_p[1]$: $o$ = $elem$ and break
 8. Continue with 4.-6. from [Add-Case 1: Concept](#concept)
-9. Change D: \
-   Insert a 0 before $R_s[0] + 1$ , $R_p[0] + 1$ and $R_o[0] + 1$ into $D$ for elements that already existed
+9. Change D:
+   - Insert a 0 before $R_s[0] + 1$ , $R_p[0] + 1$ and $R_o[0] + 1$ into $D$ for elements that already existed
 8. Continue with 8. from [Add-Case 1: Concept](#concept)
 
 ### Case 3 - Add a triple containing a mixture of new and existing elements, without changing an S or O to an SO
@@ -271,7 +271,7 @@ During the update of the dictionary following informations get collected and ret
     - Remove $o_{id}$ from dictionary
 5. Delete elements from dictionary, supplied information: $s_{deleted}$
 6. If $s_{deleted} == true$ and s == 0: Set D[0] = 0
-7. Continue with 3.-7. from [Delete-Case 1: Concept](#concept-5)
+7. Continue with 3.- 7. from [Delete-Case 1: Concept](#concept-5)
 
 ### Case 3 - Delete a triple where one element is a SO before and changes to an object after delete
 
@@ -292,7 +292,7 @@ During the update of the dictionary following informations get collected and ret
 4. Get range to move and length of move
     - $length_{move}$ = $R_{moveOver}[1]$ - $R_{moveOver}[0]$ + 1
     - $R_{move}$ = $[R_{moveOver}[1] + 1, target - 1]$
-5. Continue with 5. - 10. from [Add-Case 4: Concept](#concept-3)
+5. Continue with 5. - 8. from [Add-Case 4: Concept](#concept-3)
 
 
 ### Case 4 - Delete a triple where one element is a SO before and changes to a subject after delete
@@ -306,13 +306,13 @@ During the update of the dictionary following informations get collected and ret
 #### Concept
 1. Start with steps 1. - 7. from [Delete-Case 2: Concept](#concept-6)
 2. Get the range to move over:
-    - $R_{moveOver}$ = [select($D$, $s_{id}$), select(D, $s_{id}$ + 1) - 1]
+    - $R_{moveOver}$ = [select($D$, $o_{id} - gaps[2]$), select(D, $s_{id} - gaps[2]$ + 1) - 1]
 3. Get the target index where $R_{move}$ should be moved to
     - $target$ = select($D$, `newSubjectId` + 1)
 4. Get range to move and length of move
     - $length_{move}$ = $R_{moveOver}[1]$ - $R_{moveOver}[0]$ + 1
     - $R_{move}$ = $[R_{moveOver}[1] + 1, target - 1]$
-5. Continue with 4. - 7. from [Add-Case 5: Concept](#concept-4)
+5. Continue with 5. - 11. from [Add-Case 5: Concept](#concept-4)
 
 ## Edit Triple
 1. Delete the triple which should be edited
