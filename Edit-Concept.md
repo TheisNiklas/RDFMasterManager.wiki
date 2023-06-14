@@ -58,14 +58,15 @@ Add a triple where every element is new
 6. For all objects in $\psi$ (as $elem$):
    * If $elem$ <  $s$ : do nothing
    * If $elem$ >= $s$ : increment by 1
-7. Insert a 1 before $s$ , $p + 1$ and $o + 2$ into $D$
+7. Change D:
+   Insert a 1 before $s$ , $p + 1$ and $o + 2$ into $D$
 8. Insert the new elements
    * Insert before $s$   : $p+1$
    * Insert before $p+1$ : $o+2$
    * Insert before $o+2$ : $s$
 
-### Case 2
-Add a triple where all elements already exist in the dictionary, without changing a S or O to a SO
+### Case 2 - Add a triple where all elements already exist in the dictionary, without changing a S or O to a SO
+
 #### Problems
 - Finding the correct index for inserting the elements into the corresponding ranges
 
@@ -99,11 +100,12 @@ Add a triple where all elements already exist in the dictionary, without changin
       * If $\psi[\psi[elem]]$ < $R_p[0]$: continue
       * If $\psi[\psi[elem]]$ > $R_p[1]$: $o$ = $elem$ and break
 8. Continue with 4.-6. from [Add-Case 1: Concept](#concept)
-9. Insert a 0 before $R_s[0] + 1$ , $R_p[0] + 1$ and $R_o[0] + 1$ into $D$ for elements that already existed
+9. Change D: \
+   Insert a 0 before $R_s[0] + 1$ , $R_p[0] + 1$ and $R_o[0] + 1$ into $D$ for elements that already existed
 8. Continue with 8. from [Add-Case 1: Concept](#concept)
 
-### Case 3
-Add a triple containing a mixture of new and existing elements, without changing an S or O to an SO
+### Case 3 - Add a triple containing a mixture of new and existing elements, without changing an S or O to an SO
+
 #### Problems
 - Adding new elements to the dictionary can result in IDs for predicate and object not matching their old IDs
 
@@ -111,23 +113,24 @@ Add a triple containing a mixture of new and existing elements, without changing
 1. Start with steps 1. and 2. from [Add-Case 2: Concept](#concept-1)
 2. If subject is new: $p_{id} += 1 and o_{id} += 1 \
    If predicate is new: o_{id} += 1
-3. If subject is new: init $s$ as in 3. from [Add-Case 1: Concept](#concept) \
+3. If subject is new: init $s$ = select($s_{id}$) \
    Else: init and calculate $s$ as in 4. and 5. from [Add-Case 2: Concept](#concept-1)
-4. If predicate is new: init $p$ as in 3. from [Add-Case 1: Concept](#concept) \
+4. If predicate is new: init $p$ = select($p_{id}$) \
    Else: init and calculate $p$ as in 4. and 6. from [Add-Case 2: Concept](#concept-1)
-5. If predicate is new: init $o$ as in 3. from [Add-Case 1: Concept](#concept) \
+5. If predicate is new: init $o$ = select($o_{id}$) \
    Else: init and calculate $o$ as in 4. and 7. from [Add-Case 2: Concept](#concept-1)
-6. Continue with 5.-8. from [Add-Case 1: Concept](#concept)
-7. If subject is new: Insert 1 before $s$ in $D$ \
-   Else: Insert 0 before $R_s[0] + 1$ in $D$
-8. If predicate is new: Insert 1 before $p$ in $D$ \
-   Else: Insert 0 before $R_p[0] + 1$ in $D$
-9. If object is new: Insert 1 before $o$ in $D$ \
-   Else: Insert 0 before $R_0[0] + 1$ in $D$
-10. Continue with 8. from [Add-Case 1: Concept](#concept)
+6. Continue with 4.- 6. from [Add-Case 1: Concept](#concept)
+7. Change D:
+    - If subject is new: Insert 1 before $s$ in $D$ \
+      Else: Insert 0 before $R_s[0] + 1$ in $D$
+    - If predicate is new: Insert 1 before $p$ in $D$ \
+      Else: Insert 0 before $R_p[0] + 1$ in $D$
+    - If object is new: Insert 1 before $o$ in $D$ \
+      Else: Insert 0 before $R_0[0] + 1$ in $D$
+8. Continue with 8. from [Add-Case 1: Concept](#concept)
 
-### Case 4
-Add a triple where an existing element changes from an O to SO
+### Case 4 - Add a triple where an existing element changes from an O to SO
+
 #### Problems
 - In the RDFCSA already exist object-entries for the added subject.
     - Due to the change of the object to an subject-object it is moved from the O- to the SO-area in the RDFCSA
@@ -140,7 +143,7 @@ Add a triple where an existing element changes from an O to SO
     - $o_{soId}$ = `soChange.oldObjectId` from [Add elements to dictionary](#add-elements-to-dictionary)
     - $o_{soId}$ has to be incremented if new elements in dictionary were inserted before it
     - $R_{move}$ = [select($D$, $o_{soId}$), select(D, $o_{soId}$ + 1) -1]
-3. Get the target index $R_{move}$ should be moved to
+3. Get the target index where $R_{move}$ should be moved to
     - $target$ = select($D$, $s_{id}$ + $gaps[2]$)
 4. Get range to move over and length of move
     - $length_{move}$ = $R_{move}[0]$ - $target$
@@ -156,9 +159,11 @@ Add a triple where an existing element changes from an O to SO
 7. For each $(index, length)$ in $moves$:
     - for $i$ between $index$ and $index + length$:
         - exchange $\Psi[i-1]$ with $\Psi[i]$
+8. For each $index$ between $R_{Move}[0]$ and $R_{Move}[1]$:
+    - for $i$ between $index$ and $index - length_{move}$:
+        - exchange $D[i-1]$ with $D[i]$
 
-### Case 5
-Add a triple where an existing element changes from an S to SO
+### Case 5 - Add a triple where an existing element changes from an S to SO
 
 #### Problems
 - In the RDFCSA already exist subject-entries for the added object.
@@ -172,7 +177,7 @@ Add a triple where an existing element changes from an S to SO
     - $s_{soId}$ = `soChange.oldSubjectId` from [Add elements to dictionary](#add-elements-to-dictionary)
     - $s_{soId}$ has to be incremented if new elements in dictionary were inserted before it
     - $R_{move}$ = [select($D$, $s_{soId}$), select(D, $s_{soId}$ + 1) -1]
-3. Get the target index $R_{move}$ should be moved to
+3. Get the target index where $R_{move}$ should be moved to
     - $target$ = select($D$, $o_{id}$ - $gaps[2]$)
 4. Get range to move over and length of move
     - $length_{move}$ = $R_{move}[0]$ - $target$
@@ -198,10 +203,13 @@ Add a triple where an existing element changes from an S to SO
     - Set $\Psi[index] += change$
 9. If $R_{moveOver}[0] == 0$:
     - Set $D[0] = 1$
-    - Set $D[R_{move}[0]]$ = 0$
+    - Set $D[R_{move}[0]] = 0$
 10. For each $(index, length)$ in $moves$:
     - for $i$ between $index$ and $index + length$:
         - exchange $\Psi[i-1]$ with $\Psi[i]$
+11. For each $index$ between $R_{Move}[0]$ and $R_{Move}[1]$:
+    - for $i$ between $index$ and $index - length_{move}$:
+        - exchange $D[i-1]$ with $D[i]$
 
 ## Delete Triple
 
@@ -226,8 +234,8 @@ During the update of the dictionary following informations get collected and ret
 }
 ```
 
-### Case 1
-Delete a triple where every element exists multiple times
+### Case 1 - Delete a triple where every element exists multiple times
+
 #### Problems
 - Finding the correct elements to delete from the $D$ and $Psi$
 
@@ -246,8 +254,8 @@ Delete a triple where every element exists multiple times
 6. Delete the positions $R_s[1]$, $R_p[1]$ and $R_o[1]$ positions from $D$
 7. Delete the positions $s$, $p$ and $o$ positions from $\Psi$
 
-### Case 2
-Delete a triple where one or more elements get completely deleted
+### Case 2 - Delete a triple where one or more elements get completely deleted
+
 #### Problems
 
 #### Concept
@@ -265,8 +273,8 @@ Delete a triple where one or more elements get completely deleted
 6. If $s_{deleted} == true$ and s == 0: Set D[0] = 0
 7. Continue with 3.-7. from [Delete-Case 1: Concept](#concept-5)
 
-### Case 3
-Delete a triple where one element is a SO before and changes to an object after delete
+### Case 3 - Delete a triple where one element is a SO before and changes to an object after delete
+
 #### Problems
 - After deleting the subject only object-entries remain in RDFCSA
     - Due to the change of the subject-object to an object it is moved from the SO- to the O-area in the RDFCSA
@@ -276,18 +284,18 @@ Delete a triple where one element is a SO before and changes to an object after 
 #### Concept
 1. Start with steps 1. - 7. from [Delete-Case 2: Concept](#concept-6)
 2. Get the range to move over:
-    - $o_{soId}$ = s_{id} + gaps[2]
-    - $o_{soId}$ has to be incremented if new elements in dictionary were inserted before it
+    - $o_{soId}$ = $s_{id}$ + gaps[2]
+    - $o_{soId}$ has to be decremented if elements in dictionary were deleted before it
     - $R_{moveOver}$ = [select($D$, $s_{soId}$), select(D, $s_{soId}$ + 1) - 1]
-3. Get the target index $R_{move}$ should be moved to
+3. Get the target index where $R_{move}$ should be moved to
     - $target$ = select($D$, `newObjectId`)
 4. Get range to move and length of move
     - $length_{move}$ = $R_{moveOver}[1]$ - $R_{moveOver}[0]$ + 1
-    - $R_{moveOver}$ = $[R_{moveOver}[1] + 1, target - 1]$
+    - $R_{move}$ = $[R_{moveOver}[1] + 1, target - 1]$
 5. Continue with 5. - 10. from [Add-Case 4: Concept](#concept-3)
 
 
-### Case 4
+### Case 4 - Delete a triple where one element is a SO before and changes to a subject after delete
 
 #### Problems
 - After deleting the object only subject-entries remain in RDFCSA
@@ -299,11 +307,11 @@ Delete a triple where one element is a SO before and changes to an object after 
 1. Start with steps 1. - 7. from [Delete-Case 2: Concept](#concept-6)
 2. Get the range to move over:
     - $R_{moveOver}$ = [select($D$, $s_{id}$), select(D, $s_{id}$ + 1) - 1]
-3. Get the target index $R_{move}$ should be moved to
+3. Get the target index where $R_{move}$ should be moved to
     - $target$ = select($D$, `newSubjectId` + 1)
 4. Get range to move and length of move
     - $length_{move}$ = $R_{moveOver}[1]$ - $R_{moveOver}[0]$ + 1
-    - $R_{moveOver}$ = $[R_{moveOver}[1] + 1, target - 1]$
+    - $R_{move}$ = $[R_{moveOver}[1] + 1, target - 1]$
 5. Continue with 4. - 7. from [Add-Case 5: Concept](#concept-4)
 
 ## Edit Triple
