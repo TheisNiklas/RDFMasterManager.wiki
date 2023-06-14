@@ -268,15 +268,15 @@ Delete a triple where one or more elements get completely deleted
 ### Case 3
 Delete a triple where one element is a SO before and changes to an object after delete
 #### Problems
-- After deleting the subject only object-entries in RDFCSA
-    - Due to the change of the subject-object to an object it is moved from the SO- to the S-area in the RDFCSA
+- After deleting the subject only object-entries remain in RDFCSA
+    - Due to the change of the subject-object to an object it is moved from the SO- to the O-area in the RDFCSA
     - As a result a range of objects have to be moved to the right in RDFCSA
     - The references to moved entries have to be updated
 
 #### Concept
 1. Start with steps 1. - 7. from [Delete-Case 2: Concept](#concept-6)
 2. Get the range to move over:
-    - $o_{soId}$ = s + gaps[2]
+    - $o_{soId}$ = s_{id} + gaps[2]
     - $o_{soId}$ has to be incremented if new elements in dictionary were inserted before it
     - $R_{moveOver}$ = [select($D$, $s_{soId}$), select(D, $s_{soId}$ + 1) - 1]
 3. Get the target index $R_{move}$ should be moved to
@@ -284,4 +284,24 @@ Delete a triple where one element is a SO before and changes to an object after 
 4. Get range to move and length of move
     - $length_{move}$ = $R_{moveOver}[1]$ - $R_{moveOver}[0]$ + 1
     - $R_{moveOver}$ = $[R_{moveOver}[1] + 1, target - 1]$
-5. Continue with 4. - 7. from [Add-Case 4: Concept](#concept-3)
+5. Continue with 5. - 10. from [Add-Case 4: Concept](#concept-3)
+
+
+### Case 4
+
+#### Problems
+- After deleting the object only subject-entries remain in RDFCSA
+    - Due to the change of the subject-object to an subject it is moved from the SO- to the S-area in the RDFCSA
+    - As a result a range of subjects have to be moved to the right in RDFCSA
+    - The references to moved entries have to be updated
+
+#### Concept
+1. Start with steps 1. - 7. from [Delete-Case 2: Concept](#concept-6)
+2. Get the range to move over:
+    - $R_{moveOver}$ = [select($D$, $s_{id}$), select(D, $s_{id}$ + 1) - 1]
+3. Get the target index $R_{move}$ should be moved to
+    - $target$ = select($D$, `newSubjectId` + 1)
+4. Get range to move and length of move
+    - $length_{move}$ = $R_{moveOver}[1]$ - $R_{moveOver}[0]$ + 1
+    - $R_{moveOver}$ = $[R_{moveOver}[1] + 1, target - 1]$
+5. Continue with 4. - 7. from [Add-Case 5: Concept](#concept-4)
