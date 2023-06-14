@@ -8,10 +8,10 @@
 
 ### Cases
 1. Add a triple where every element is new
-2. Add a triple where all elements already exist in the dictionary, without changing a S or O to a SO
-3. Add a triple containing a mixture of new and existing elements, without changing a S or O to a SO
-4. Add a triple where an existing element changes from an O to SO
-5. Add a triple where an existing element changes from an S to SO
+2. Add a triple where all elements already exist in the dictionary, without changing an S or an O to an SO
+3. Add a triple containing a mixture of new and existing elements, without changing an S or an O to an SO
+4. Add a triple where an existing element changes from an O to an SO
+5. Add a triple where an existing element changes from an S to an SO
 
 ### Add elements to dictionary
 Adding elements to the dictionary updates the arrays SO, S, P and O with the new elements.
