@@ -15,7 +15,7 @@
 
 ### Add elements to dictionary
 Adding elements to the dictionary updates the arrays SO, S, P and O with the new elements.
-Elements that already exist in the dictionary and in the correct array are ignored.
+Elements that already exists in the dictionary and exists in the correct array are ignored.
 If an object is added as subject, it gets removed from O and added to SO.
 If an subject is added as object, it gets removed from S and added to SO.
 During the update of the dictionary following informations get collected and returned:
