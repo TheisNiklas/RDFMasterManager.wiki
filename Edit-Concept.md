@@ -305,3 +305,7 @@ Delete a triple where one element is a SO before and changes to an object after 
     - $length_{move}$ = $R_{moveOver}[1]$ - $R_{moveOver}[0]$ + 1
     - $R_{moveOver}$ = $[R_{moveOver}[1] + 1, target - 1]$
 5. Continue with 4. - 7. from [Add-Case 5: Concept](#concept-4)
+
+## Edit Triple
+1. Delete the triple which should be edited
+2. Add the changed triple as new triple
