@@ -10,7 +10,6 @@
 * F4.200 - Teilmenge oder das Ergebnis eines Queries exportieren
 ***
 * F5.101 - Queries erstellen mit beliebigen Joins
-***
 * NF3.300 - Chaining-Join Right
 * NF3.301 - Chaining-Join Left
 ***
