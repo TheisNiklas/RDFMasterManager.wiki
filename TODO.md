@@ -4,6 +4,7 @@
 * F3.100 - Datenmodell (RDFCSA) nativ als Binärdatei exportieren
 * NF7.100 - Speichern von Metadaten (Farben/Schriftart etc.) (exemplarisch)
 
+- Bitvector anbinden
 ***
 
 * F2.200 - Importierte Daten ergänzen den vorhandenen Datensatz
