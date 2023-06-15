@@ -1,5 +1,9 @@
-RDFOperation in TripleStore umbenennen
-RDFCSA in Triple Engine
+Anmerkungen Brunsmann:
+
+* RDFOperation in TripleStore umbenennen
+* RDFCSA in Triple Engine
+
+***
 
 * F7.101 - Datensatz als 2D-Graph
 * F6.100 - RDF-Element in der Wissensbasis löschen
