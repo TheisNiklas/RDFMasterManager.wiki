@@ -2,7 +2,7 @@
 * F6.100 - RDF-Element in der Wissensbasis löschen
 * F6.101 - RDF-Element in der Wissensbasis umbenennen
 * F3.100 - Datenmodell (RDFCSA) nativ als Binärdatei exportieren
-* NF7.100 - Speichern von Metadaten (Farben/Schriftart etc.)
+* NF7.100 - Speichern von Metadaten (Farben/Schriftart etc.) (exemplarisch)
 
 ***
 
