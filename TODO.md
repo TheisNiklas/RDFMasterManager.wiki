@@ -14,7 +14,7 @@ Anmerkungen Brunsmann:
 - Bitvector anbinden
 ***
 
-* F2.200 - Importierte Daten ergänzen den vorhandenen Datensatz
+* F2.200 - Importierte Daten ergänzen den vorhandenen Datensatz (nicht zwingend erforderlich?)
 * F4.200 - Teilmenge oder das Ergebnis eines Queries exportieren (nicht zwingend erforderlich)
 ***
 * F5.101 - Queries erstellen mit beliebigen Joins
