@@ -7,7 +7,7 @@
 ***
 
 * F2.200 - Importierte Daten ergänzen den vorhandenen Datensatz
-* F4.200 - Teilmenge oder das Ergebnis eines Queries exportieren
+* F4.200 - Teilmenge oder das Ergebnis eines Queries exportieren (nicht zwingend erforderlich)
 ***
 * F5.101 - Queries erstellen mit beliebigen Joins
 * NF3.300 - Chaining-Join Right
