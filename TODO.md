@@ -1,21 +1,25 @@
-* F2.200 - Importierte Daten ergänzen den vorhandenen Datensatz
-* F3.100 - Datenmodell (RDFCSA) nativ als Binärdatei exportieren
-* F4.200 - Teilmenge oder das Ergebnis eines Queries exportieren
-* F5.101 - Queries erstellen mit beliebigen Joins
-* F5.102 - Queries erstellen und die Anzahl der zurückgegebenen Einträge limitieren
-* F5.103 - Queries erstellen und die zurückgegebenen Einträge sortieren
+* F7.101 - Datensatz als 2D-Graph
 * F6.100 - RDF-Element in der Wissensbasis löschen
 * F6.101 - RDF-Element in der Wissensbasis umbenennen
-* F7.101 - Datensatz als 2D-Graph
+* F3.100 - Datenmodell (RDFCSA) nativ als Binärdatei exportieren
+* NF7.100 - Speichern von Metadaten (Farben/Schriftart etc.)
+
+* F2.200 - Importierte Daten ergänzen den vorhandenen Datensatz
+* F4.200 - Teilmenge oder das Ergebnis eines Queries exportieren
+
+* F5.101 - Queries erstellen mit beliebigen Joins
 
 * NF3.300 - Chaining-Join Right
 * NF3.301 - Chaining-Join Left
+
 * NF3.400 - Join Optimierung mit Filterung von Ergebnissen mit höherer ID als |SO|
-* NF3.401 - Join Optimierung Überflüssige Sortierung bei Joins.
-* NF3.401 - Join Optimierung Überflüssige Sortierung bei Joins.
+* NF3.401 - Join Optimierung Überflüssige Sortierung bei Joins
+* NF3.401 - Join Optimierung Überflüssige Sortierung bei Joins
 * NF3.402 - Join Optimierung durch Variable Filling.
 * NF3.500 - Query Optimierung durch Select-Next.
-* NF7.100 - Speichern von Metadaten (Farben/Schriftart etc.).
+
+* F5.102 - Queries erstellen und die Anzahl der zurückgegebenen Einträge limitieren
+* F5.103 - Queries erstellen und die zurückgegebenen Einträge sortieren
 
 
 
