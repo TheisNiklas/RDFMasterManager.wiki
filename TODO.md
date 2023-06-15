@@ -1,3 +1,6 @@
+RDFOperation in TripleStore umbenennen
+RDFCSA in Triple Engine
+
 * F7.101 - Datensatz als 2D-Graph
 * F6.100 - RDF-Element in der Wissensbasis löschen
 * F6.101 - RDF-Element in der Wissensbasis umbenennen
@@ -22,85 +25,6 @@
 ***
 * F5.102 - Queries erstellen und die Anzahl der zurückgegebenen Einträge limitieren
 * F5.103 - Queries erstellen und die zurückgegebenen Einträge sortieren
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
